@@ -36,6 +36,10 @@ a {
     text-decoration: none;
 }
 
+.link-hover:hover {
+    color: var(--gold);
+}
+
 .section-wrap {
     width: min(1180px, calc(100% - 64px));
     margin-inline: auto;
@@ -553,7 +557,7 @@ a {
 
 .skill-groups {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
@@ -571,6 +575,11 @@ a {
 
 .skill-card:nth-child(3) {
     background: #f4b33d29;
+}
+
+.skill-card:nth-child(4) {
+    background: var(--navy);
+    color: white;
 }
 
 .skill-icon {
@@ -611,6 +620,12 @@ a {
 
 .skill-card:nth-child(3) .skill-icon {
     background: var(--orange);
+    color: var(--ink);
+}
+
+.skill-card:nth-child(4) .skill-icon {
+    border-color: var(--ink);
+    background: var(--gold);
     color: var(--ink);
 }
 
@@ -683,34 +698,85 @@ a {
 }
 
 .education-list {
-    border-top: 1px solid var(--line);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper);
+    box-shadow: 0 14px 40px rgba(32, 35, 58, .06);
 }
 
-.education-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-    align-items: center;
-    min-height: 68px;
+.education-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.education-table th,
+.education-table td {
+    padding: 16px 18px;
     border-bottom: 1px solid var(--line);
-    font-size: 13px;
+    text-align: left;
+    vertical-align: middle;
 }
 
-.education-row b {
-    font: 800 15px "Manrope", sans-serif;
+.education-table th {
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
 }
 
-.education-row strong {
-    color: var(--orange);
+.education-table tbody tr {
+    transition: background .25s ease;
 }
 
-.education-row small {
-    color: var(--muted);
+.education-table tbody tr:nth-child(even) {
+    background: #fafaf7;
 }
 
-.education-note {
-    margin: 18px 0 0;
-    color: var(--muted);
+.education-table tbody tr:hover {
+    background: #fff8e8;
+}
+
+.education-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.education-table td:first-child {
+    font-weight: 800;
+}
+
+.education-table td:first-child::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 5px rgba(244, 179, 61, .14);
+}
+
+.education-table strong {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #ffe39b;
+    color: #704600;
     font-size: 12px;
+    text-align: center;
+}
+
+.education-table small {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .contact-section {
@@ -812,6 +878,103 @@ footer a {
     border-radius: inherit;
 }
 
+.achievement-section {
+    padding-block: 110px;
+    background: var(--paper);
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-flow: dense;
+    gap: 14px;
+}
+
+.achievement-card {
+    position: relative;
+    grid-column: span 4;
+    min-height: 360px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+}
+
+.achievement-card--wide {
+    grid-column: span 8;
+}
+
+.achievement-card--tall {
+    grid-column: span 4;
+}
+
+.achievement-card img {
+    width: 100%;
+    height: 330px;
+    display: block;
+    object-fit: cover;
+    transition: transform .45s ease, filter .45s ease;
+}
+
+.achievement-card--wide img {
+    object-position: center 28%;
+}
+
+.achievement-card--tall img {
+    object-position: center 32%;
+}
+
+.achievement-card:hover img {
+    transform: scale(1.025);
+    filter: brightness(1);
+}
+
+.achievement-card figcaption {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 82px;
+    margin: 0;
+    padding: 17px 18px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 18px 18px;
+    background: var(--paper);
+    color: var(--ink);
+    backdrop-filter: none;
+}
+
+.achievement-card figcaption span {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 28px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border: 0;
+    border-left: 3px solid var(--orange);
+    border-radius: 6px;
+    background: #fff1c9;
+    color: #704600;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+.achievement-card figcaption b {
+    margin: 0;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
 
 @media (max-width: 850px) {
     .topbar nav {
@@ -843,6 +1006,10 @@ footer a {
 
     .project-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -925,14 +1092,6 @@ footer a {
         flex-direction: column;
     }
 
-    .education-row {
-        grid-template-columns: 1.7fr .8fr .8fr 1fr;
-    }
-
-    .education-row small {
-        display: none;
-    }
-
     .contact-inner {
         align-items: flex-start;
         flex-direction: column;
@@ -952,8 +1111,70 @@ footer a {
     #about,
     #skills,
     #education,
-    .project-section {
+    .project-section,
+    .achievement-section {
         padding-block: 72px;
+    }
+
+    .achievement-card,
+    .achievement-card--wide,
+    .achievement-card--tall {
+        grid-column: span 1;
+    }
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .education-table,
+    .education-table tbody,
+    .education-table tr,
+    .education-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .education-table thead {
+        display: none;
+    }
+
+    .education-table tr {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 14px;
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .education-table tbody tr:last-child {
+        border-bottom: 0;
+    }
+
+    .education-table td {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .education-table td:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .education-table td::before {
+        content: attr(data-label) "";
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .6px;
+        text-transform: uppercase;
+    }
+
+    .education-table td:first-child::before {
+        display: none;
     }
 }
 
